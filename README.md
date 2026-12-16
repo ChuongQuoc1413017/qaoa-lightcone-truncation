@@ -26,13 +26,13 @@ python test_registers.py
 ## Lean
 `lean/QAOA.lean` contains Lemma 1, Lemma 9 (for diagonal unitaries) and Theorems 3, 8, 14 and 15, starting from the circuit as a density matrix. Not formalised: Corollary 4, Proposition 5, Theorem 6, Corollaries 10 to 12, Eq. (3) (readout errors) and Proposition 13. Checked with Lean 4.37.0 and Mathlib v4.37.0.
 
-With [elan](https://github.com/leanprover/elan) installed (about 8 GB of free disk space is needed for Lean and Mathlib):
+With [elan](https://github.com/leanprover/elan) installed:
 ```bash
 cd lean
-lake update
 lake exe cache get
 lake build
 ```
+The first command downloads Lean and the prebuilt Mathlib. This needs about 11.5 GB of free disk space (Lean 3.3 GB, Mathlib 7.6 GB, download cache 0.5 GB). The build itself takes about half a minute. `lake-manifest.json` fixes the exact versions of all dependencies.
 The commands at the end of the file print the axioms used by each theorem. They should be `propext`, `Classical.choice` and `Quot.sound` only.
 
 ## Citation
