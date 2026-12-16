@@ -3,6 +3,7 @@
 Created on Wednesday Dec 16, 2026
 Updated on Wednesday Dec 16, 2026 (revision): shell factor and last-mixer factor, uncapped ratios, p = 4 search, mutation
 test, ranking test; no longer needs lightcone_tools.py
+Updated on Wednesday Dec 16, 2026 (second revision): check_attained, check_active, 4-cycle for any gamma_2, small angles by links
 
 Numerical and symbolic checks of the statements in the paper, with a plain NumPy state-vector simulator.
     check_shell       : Theorem 3 (early measurement) and Corollary 4 (classical shell), p = 1 .. 4
@@ -10,13 +11,15 @@ Numerical and symbolic checks of the statements in the paper, with a plain NumPy
     check_bounds      : Theorem 8 (truncation error, with shell factor) and Corollary 11 (last mixer)
     check_general     : Theorems 14 and 15 (nodes at any distance, weighted links), p = 2, 3, 4
     check_adversarial : the same bounds, angles optimised to break them, p = 3, 4, and altered bounds that must fail
+    check_active      : the same search when the new sum of Theorem 14 must matter, and a search against altered bounds
     check_realistic   : size of the general bounds at optimal angles on the 3-regular tree, p = 3
     check_small_angles: order of the actual errors for small angles
     check_ranking     : do the bounds order the nodes of an edge by risk?
     check_sharp       : Proposition 13 (both bounds are attained), exact arithmetic
+    check_attained    : private neighbours and extra trivial layers keep the bounds attained
     figure, schematic : Figures 2 and 1
 register sizes (Table 1) and tree scaling (Table 2): registers.py
-run with: python verify_theorems.py   (a few minutes); needs NumPy, SciPy, SymPy, networkx, Matplotlib
+run with: python verify_theorems.py   (about 15 minutes); needs NumPy, SciPy, SymPy, networkx, Matplotlib
 """
 import itertools, os
 import numpy as np
@@ -321,6 +324,33 @@ def check_adversarial(rng, starts=5):
         print('    largest error/bound (not capped): ' + ', '.join(f'{k[0]} at distance {k[1]}: {x:.3f}' for k, x in sorted(top.items())))
         print('    violations of altered Markov bounds: ' + ', '.join(f'{c}: {x}' for c, x in caught.items()))
 
+def check_active(rng, starts=20):
+    """one node at distance <= p - 2, unit weights: largest error/bound when the sum in the bound of Theorem 14 supplies at
+    least a quarter of it, and when the bound is altered (here the search maximises the ratio to the altered bound)"""
+    from scipy.optimize import minimize
+    cases = {'triangle': (3, [(0, 1), (0, 2), (1, 2)], (2,)), 'star': (4, [(0, 1), (0, 2), (0, 3)], (2,)), 'path': (4, [(0, 1), (0, 2), (2, 3)], (2, 3)),
+             '4-cycle': (4, [(0, 1), (0, 2), (1, 3), (2, 3)], (2,)), 'triangle + tail': (4, [(0, 1), (0, 2), (1, 2), (2, 3)], (2, 3))}
+    for p in (3, 4):
+        top = {}
+        for name, (n, links, nodes) in cases.items():
+            dist, J = distances(n, links, (0, 1)), np.ones(len(links))
+            for w in nodes:
+                if dist[w] > p - 2:
+                    continue
+                for mode in ('sum active', 'half sum', 'no S omega in zeta'):
+                    def ratio(theta, penalty=True):
+                        g, b = theta[:p], theta[p:]
+                        bound = chain_bound(links, J, dist, g, b, w, None if mode == 'sum active' else mode)
+                        if bound < 1e-2:
+                            return 0
+                        e = abs(chain_value(n, links, J, (0, 1), g, b, dist, [w]) - general_value(n, links, J, (0, 1), g, b))
+                        share = 1 - chain_bound(links, J, dist, g, b, w, 'no sum')/bound if mode == 'sum active' else 1
+                        return -e/bound + (5*max(0, 0.25 - share) if penalty else (share < 0.249))
+                    for _ in range(starts):
+                        res = minimize(ratio, rng.uniform(-np.pi, np.pi, 2*p), method='Nelder-Mead', options=dict(maxiter=2000, xatol=1e-7, fatol=1e-9))
+                        top[mode] = max(top.get(mode, 0), -float(ratio(res.x, False)))
+        print(f'search at p = {p}, one node at distance at most {p - 2}: largest error/bound ' + ', '.join(f'{k}: {x:.3f}' for k, x in top.items()))
+
 def check_realistic():
     """p = 3, 3-regular tree, optimal angles: bounds of Theorems 14 and 15 for one node, and the actual Markov error.
     Exact value by messages from the leaves; a node is described by its ket bits, final bit and bra bits."""
@@ -395,6 +425,30 @@ def check_sharp():
     cycle = [(0, 1), (0, 2), (1, 3), (2, 3)]
     f, d = exact(4, cycle, trig), exact(4, cycle, trig, drop=(2,))
     print('4-cycle: f = (2 + sqrt 3)/4:', same(f, (2 + sp.sqrt(3))/4), '  drop value = (2 - sqrt 3)/4:', same(d, (2 - sp.sqrt(3))/4))
+    x, y = sp.symbols('x y', real=True)                                          # cos g2, sin g2
+    trig[1] = (x + sp.I*y, (r, r))
+    zero = lambda a: all(sp.nsimplify(sp.radsimp(sp.sqrtdenest(sp.simplify(q)))) == 0 for q in sp.Poly(sp.rem(sp.expand(a), x**2 + y**2 - 1, x), x, y).coeffs())
+    print('4-cycle, any g2: f = (1 - sin 2 g2)/2:', zero(exact(4, cycle, trig) - (1 - 2*x*y)/2), '  drop value = (1 - sin g2)/2:',
+          zero(exact(4, cycle, trig, drop=(2,)) - (1 - y)/2))
+
+def check_attained():
+    """the examples of Proposition 13 with private neighbours added (Markov rule), and with layers of zero angles added"""
+    t = (np.sqrt(5) - 1)/2
+    g2 = np.arccos(-t)/2
+    tri, cycle = [(0, 1), (0, 2), (1, 2)], [(0, 1), (0, 2), (1, 3), (2, 3)]
+    g, b = np.array([np.arccos(-np.sqrt(t)), g2]), np.array([np.pi/2 - g2, np.pi/2 + g2])
+    for k in range(4):
+        n, links = 3 + k, tri + [(2, 3 + i) for i in range(k)]
+        error = abs(markov_value(n, links, (0, 1), g, b, [2]) - value(n, links, (0, 1), g, b))
+        print(f'triangle with {k} private neighbours: Markov error {error:.4f}, bound {node_bounds(n, links, (0, 1), g, b, 2)[0]:.4f}')
+    h, c = np.array([np.pi/2, 2*np.pi/3]), np.array([np.pi/8, np.pi/4])
+    for p in (2, 3, 4, 5):
+        pad = lambda a: np.r_[a[0], np.zeros(p - 2), a[1]]
+        d1, d2 = distances(3, tri, (0, 1)), distances(4, cycle, (0, 1))
+        em = abs(chain_value(3, tri, np.ones(3), (0, 1), pad(g), pad(b), d1, [2]) - general_value(3, tri, np.ones(3), (0, 1), pad(g), pad(b)))
+        ed = abs(general_value(4, cycle, np.ones(4), (0, 1), pad(h), pad(c), last={2: 1}) - general_value(4, cycle, np.ones(4), (0, 1), pad(h), pad(c)))
+        print(f'p = {p}, zero angles in between: Markov error {em:.4f}, bound {chain_bound(tri, np.ones(3), d1, pad(g), pad(b), 2):.4f}; '
+              f'deletion error {ed:.4f}, bound {drop_bound(cycle, np.ones(4), d2, pad(h), 2, 1):.4f}')
 
 def edge_cone(G, edge, p=2):
     """light cone of an edge of a networkx graph as (n, links, (0, 1)); links inside the shell are left out"""
@@ -409,7 +463,7 @@ def edge_cone(G, edge, p=2):
 
 def check_small_angles(rng, cases=60):
     """order of the actual errors when all angles are scaled together (one node at distance 1)"""
-    orders = {}
+    orders, smaller = {}, {1: [], 2: []}
     for p in (2, 3):
         for _ in range(cases):
             n, links, edge, _, _ = random_case(rng, p, 6)
@@ -423,11 +477,14 @@ def check_small_angles(rng, cases=60):
                 f = general_value(n, links, J, edge, s*g, s*b)
                 errors.append((abs(chain_value(n, links, J, edge, s*g, s*b, dist, [w]) - f),
                                abs(general_value(n, links, J, edge, s*g, s*b, last={w: 1}) - f)))
+            c = sum(w in l and (edge[0] in l or edge[1] in l) for l in links)
+            smaller[c].append(errors[1][0] < errors[1][1])
             for i, rule in enumerate(('Markov', 'drop')):
                 if errors[1][i] > 1e-12:
-                    key = p, rule, int(round(np.log2(errors[0][i]/errors[1][i])))
+                    key = c, rule, int(round(np.log2(errors[0][i]/errors[1][i])))
                     orders[key] = orders.get(key, 0) + 1
-    print('small angles, number of cases by (p, rule, order of the error):', dict(sorted(orders.items())))
+    print('small angles, p = 2 and 3, number of cases by (links to the edge, rule, order of the error):', dict(sorted(orders.items())))
+    print('    Markov error smaller than drop error: ' + ', '.join(f'{sum(x)} of {len(x)} with {c} link(s)' for c, x in smaller.items()))
 
 def check_ranking(graphs=20):
     """single-node truncations at p = 2 on 11-node Barabasi-Albert graphs, angles of the tree with the matched degree"""
@@ -466,7 +523,7 @@ def figure():
     import networkx as nx
     from registers import tree_angles
     rng = np.random.default_rng(1)
-    rows, used = [], 0
+    rows, used, better = [], 0, {'tree': [], 'random': []}
     for G in (nx.barabasi_albert_graph(14, 2, seed=4), nx.random_regular_graph(3, 14, seed=1)):
         good = tree_angles(round(sum(d*d for _, d in G.degree())/(2*G.number_of_edges())))
         for e in G.edges():
@@ -482,7 +539,9 @@ def figure():
                     old = bound_values(n, links, edge, t[:2], t[2:], R, shell=False)
                     rows.append(('markov', abs(markov_value(n, links, edge, t[:2], t[2:], R) - f), min(1, bounds[0]), min(1, old[0])))
                     rows.append(('drop', abs(value(n, links, edge, t[:2], t[2:], drop=R) - f), min(1, bounds[1]), min(1, old[1])))
-    print(f'figure: all {used} edges of the two graphs')
+                    better['tree' if t is good else 'random'].append(rows[-1][1] < rows[-2][1])
+    print(f'figure: all {used} edges of the two graphs; drop error smaller than Markov error in '
+          + ', '.join(f'{np.mean(x):.0%} of {len(x)} cases at {k} angles' for k, x in better.items()))
     fig, ax = plt.subplots(figsize=(4.6, 3.2))
     for rule, color, mark in (('markov', '#0072B2', 'o'), ('drop', '#D55E00', '^')):
         err, bnd, old = np.array([r[1:] for r in rows if r[0] == rule]).T
@@ -551,6 +610,8 @@ if __name__ == '__main__':
     check_adversarial(rng)
     check_realistic()
     check_sharp()
+    check_attained()
+    check_active(np.random.default_rng(7))
     check_small_angles(rng)
     check_ranking()
     figure()

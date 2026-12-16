@@ -9,7 +9,8 @@ Barabasi-Albert, 300 nodes: 300 nodes, 596 edges; inner ball mean 16.1 max 67; r
 Barabasi-Albert, 1000 nodes: 1000 nodes, 1996 edges; inner ball mean 21.1 max 140; register mean 3.5 max 6; proved optimal on 98.9%; largest lower bound 5
 US power grid: 4941 nodes, 6594 edges; inner ball mean 7.4 max 27; register mean 3.5 max 7; proved optimal on 100.0%; largest lower bound 7
 co-authorship: 1461 nodes, 2742 edges; inner ball mean 9.8 max 46; register mean 6.8 max 21; proved optimal on 99.9%; largest lower bound 21
+average clustering: random 3-regular, 1000 nodes 0.00, Barabasi-Albert, 300 nodes 0.05, Barabasi-Albert, 1000 nodes 0.02, US power grid 0.08, co-authorship 0.69
 co-authorship, angles of the 7-regular tree: [ 0.2982  0.5312 -0.5144 -0.2751]
-    budget 8: 623 edges too large; median nodes truncated 5; certified error Markov: min 0.06, median 0.56, below 0.1 on 4.0%; drop: min 0.14, median 1.01
-    budget 12: 193 edges too large; median nodes truncated 8; certified error Markov: min 0.92, median 2.71, below 0.1 on 0.0%; drop: min 1.24, median 4.05
-    budget 16: 193 edges too large; median nodes truncated 4; certified error Markov: min 0.51, median 1.36, below 0.1 on 0.0%; drop: min 0.69, median 2.03
+    budget 8: 623 edges too large (190 inside one clique of 20 nodes); median nodes truncated 5; certified error Markov: min 0.06, median 0.56, below 0.1 on 4.0%; drop: min 0.14, median 1.01
+    budget 12: 193 edges too large (190 inside one clique of 20 nodes); median nodes truncated 8; certified error Markov: min 0.92, median 2.71, below 0.1 on 0.0%; drop: min 1.24, median 4.05
+    budget 16: 193 edges too large (190 inside one clique of 20 nodes); median nodes truncated 4; certified error Markov: min 0.51, median 1.36, below 0.1 on 0.0%; drop: min 0.69, median 2.03

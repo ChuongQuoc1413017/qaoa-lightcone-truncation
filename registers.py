@@ -161,12 +161,15 @@ if __name__ == '__main__':
     G = graphs['co-authorship']
     D = round(sum(d*d for _, d in G.degree())/(2*G.number_of_edges()))
     theta = tree_angles(D)
+    clique = set(max(nx.find_cliques(G), key=len))
+    print('average clustering: ' + ', '.join(f'{name} {nx.average_clustering(g):.2f}' for name, g in graphs.items()))
     print(f'co-authorship, angles of the {D}-regular tree:', np.round(theta, 4))
     for budget in (8, 12, 16):
-        rows = []
+        rows, inside = [], 0
         for e, (size, _) in zip(G.edges(), sizes['co-authorship']):
             if size <= budget:
                 continue
+            inside += e[0] in clique and e[1] in clique
             N1 = (set(G[e[0]]) | set(G[e[1]])) - set(e)
             bound = {w: node_bounds(G, e, w, theta) for w in N1}
             best = []
@@ -182,5 +185,5 @@ if __name__ == '__main__':
             rows.append((size - budget, best[0][1], best[0][0], best[1][0]))
         rows = np.array(rows)
         if len(rows):
-            print(f'    budget {budget}: {len(rows)} edges too large; median nodes truncated {np.median(rows[:, 1]):.0f}; certified error Markov: '
+            print(f'    budget {budget}: {len(rows)} edges too large ({inside} inside one clique of {len(clique)} nodes); median nodes truncated {np.median(rows[:, 1]):.0f}; certified error Markov: '
                   f'min {rows[:, 2].min():.2f}, median {np.median(rows[:, 2]):.2f}, below 0.1 on {np.mean(rows[:, 2] < 0.1):.1%}; drop: min {rows[:, 3].min():.2f}, median {np.median(rows[:, 3]):.2f}', flush=True)
