@@ -21,5 +21,5 @@ python registers.py
 ## Citation
 Please cite the paper (arXiv number to be added).
 
-## Note
-An AI assistant (Claude, Anthropic) was used to develop and check the proofs and to write this code.
+## AI disclosure
+The original idea of this work, including the two questions in the introduction, belongs to the authors. We used Claude Opus 5.5 (developed by Anthropic) interactively and collaboratively to provide proof ideas and strategies, which we verified and refined. This tool was also used to assist in sketching figures, verifying code, and improving the overall presentation and readability of the manuscript. We take full responsibility for the results we have.
