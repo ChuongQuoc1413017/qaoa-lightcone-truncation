@@ -1,5 +1,5 @@
-numpy
-scipy
-sympy
-networkx
-matplotlib
+numpy==2.3.5
+scipy==1.16.3
+sympy==1.14.0
+networkx==3.5
+matplotlib==3.10.6

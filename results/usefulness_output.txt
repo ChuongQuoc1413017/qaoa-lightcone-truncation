@@ -1,0 +1,18 @@
+ranking, p = 2, 349 edges with at least three neighbours on 20 Barabasi-Albert graphs with 11 nodes:
+    guessing: safest node found on 20%
+    Markov bound: safest node found on 27%, mean error of the chosen node 0.0123, mean Kendall tau 0.34
+    norm only (no state factor): safest node found on 28%, mean error of the chosen node 0.0131, mean Kendall tau 0.38
+    degree, large is safe: safest node found on 12%, mean error of the chosen node 0.0220, mean Kendall tau -0.18
+    private neighbours, many is safe: safest node found on 22%, mean error of the chosen node 0.0177, mean Kendall tau -0.02
+two links to the edge, triangle: largest error/bound found at gamma_2 = 0.01, 0.03, 0.1, 0.3: 0.707, 0.707, 0.711, 0.736
+two links to the edge, complete graph K4: largest error/bound found at gamma_2 = 0.01, 0.03, 0.1, 0.3: 0.577, 0.577, 0.576, 0.568
+two links to the edge, triangle with three further links: largest error/bound found at gamma_2 = 0.01, 0.03, 0.1, 0.3: 0.500, 0.500, 0.500, 0.497
+readout errors: 2000 random cases, violations of q * sum(kappa) 0, largest error/bound 0.99; 3-regular tree at optimal angles: at most 1.73 * q
+p = 3, graphs with 14 nodes, two per family, one truncated node, angles of the tree with the matched degree
+    random 3-regular, distance 1: 156 cases; Markov error median 0.0565 max 0.150, bound median 0.696, below 0.1 on 0%; deletion error median 0.0349 max 0.190, bound median 1.000, below 0.1 on 0%; qubits 5.5, saved 0.68
+    random 3-regular, distance 2: 196 cases; Markov error median 0.0112 max 0.030, bound median 0.219, below 0.1 on 0%; deletion error median 0.0052 max 0.029, bound median 0.389, below 0.1 on 0%; qubits 5.5, saved 0.45
+    Barabasi-Albert, distance 1: 364 cases; Markov error median 0.0129 max 0.084, bound median 0.498, below 0.1 on 0%; deletion error median 0.0118 max 0.150, bound median 0.852, below 0.1 on 0%; qubits 10.4, saved 0.94
+    Barabasi-Albert, distance 2: 205 cases; Markov error median 0.0027 max 0.013, bound median 0.148, below 0.1 on 24%; deletion error median 0.0012 max 0.013, bound median 0.483, below 0.1 on 0%; qubits 8.7, saved 0.07
+    clustered (Holme-Kim), distance 1: 261 cases; Markov error median 0.0209 max 0.207, bound median 0.650, below 0.1 on 0%; deletion error median 0.0278 max 0.211, bound median 1.000, below 0.1 on 0%; qubits 7.6, saved 0.82
+    clustered (Holme-Kim), distance 2: 217 cases; Markov error median 0.0035 max 0.029, bound median 0.177, below 0.1 on 0%; deletion error median 0.0021 max 0.044, bound median 0.320, below 0.1 on 0%; qubits 7.0, saved 0.17
+p = 3, Barabasi-Albert graph with 1000 nodes, angles of the 11-regular tree (f = 0.6450), 40 edges above 24 qubits: register median 39; nodes truncated median 22; certified error min 0.03 median 0.72, below 0.1 on 8%; not possible on 16

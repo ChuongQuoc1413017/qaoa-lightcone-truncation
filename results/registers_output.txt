@@ -1,16 +1,26 @@
 Regular trees, p = 2, all 2(D - 1) neighbours truncated
-    D =    3: f = 0.7559  Markov error 0.1082, bound without shell factor 1.01, with it 0.512, with last mixer 0.283;  drop error 0.0143, bound 1.74, with last mixer 0.96
-    D =   10: f = 0.6317  Markov error 0.0455, bound without shell factor 2.19, with it 0.599, with last mixer 0.311;  drop error 0.0113, bound 3.90, with last mixer 2.02
-    D =   30: f = 0.5749  Markov error 0.0251, bound without shell factor 3.97, with it 0.624, with last mixer 0.321;  drop error 0.0087, bound 7.11, with last mixer 3.66
-    D =  100: f = 0.5408  Markov error 0.0135, bound without shell factor 7.36, with it 0.632, with last mixer 0.324;  drop error 0.0052, bound 13.21, with last mixer 6.78
-    D = 1000: f = 0.5129  Markov error 0.0043, bound without shell factor 23.40, with it 0.635, with last mixer 0.326;  drop error 0.0017, bound 42.06, with last mixer 21.56
-random 3-regular, 1000 nodes: 1000 nodes, 1500 edges; inner ball mean 6.0 max 6; register mean 3.0 max 4; proved optimal on 100.0%; largest lower bound 4
-Barabasi-Albert, 300 nodes: 300 nodes, 596 edges; inner ball mean 16.1 max 67; register mean 3.7 max 5; proved optimal on 97.8%; largest lower bound 5
-Barabasi-Albert, 1000 nodes: 1000 nodes, 1996 edges; inner ball mean 21.1 max 140; register mean 3.5 max 6; proved optimal on 98.9%; largest lower bound 5
-US power grid: 4941 nodes, 6594 edges; inner ball mean 7.4 max 27; register mean 3.5 max 7; proved optimal on 100.0%; largest lower bound 7
-co-authorship: 1461 nodes, 2742 edges; inner ball mean 9.8 max 46; register mean 6.8 max 21; proved optimal on 99.9%; largest lower bound 21
+    D =    3: f = 0.7559  Markov error 0.1082, bound without shell factor 1.01, with it 0.512, with last mixer 0.283, norm only 0.77;  drop error 0.0143, bound 1.74, with last mixer 0.96
+    D =   10: f = 0.6317  Markov error 0.0455, bound without shell factor 2.19, with it 0.599, with last mixer 0.311, norm only 1.68;  drop error 0.0113, bound 3.90, with last mixer 2.02
+    D =   30: f = 0.5749  Markov error 0.0251, bound without shell factor 3.97, with it 0.624, with last mixer 0.321, norm only 3.05;  drop error 0.0087, bound 7.11, with last mixer 3.66
+    D =  100: f = 0.5408  Markov error 0.0135, bound without shell factor 7.36, with it 0.632, with last mixer 0.324, norm only 5.67;  drop error 0.0052, bound 13.21, with last mixer 6.78
+    D = 1000: f = 0.5129  Markov error 0.0043, bound without shell factor 23.40, with it 0.635, with last mixer 0.326, norm only 18.04;  drop error 0.0017, bound 42.06, with last mixer 21.56
+random 3-regular, 1000 nodes: 1000 nodes, 1500 edges; inner ball mean 6.0 max 6; register mean 3.0 max 3 (3 + pathwidth: mean 3.0 max 4, larger on 0.9%); proved optimal on 100.0%; largest lower bound 3
+Barabasi-Albert, 300 nodes: 300 nodes, 596 edges; inner ball mean 16.1 max 67; register mean 3.1 max 5 (3 + pathwidth: mean 3.7 max 5, larger on 55.4%); proved optimal on 94.5%; largest lower bound 4
+Barabasi-Albert, 1000 nodes: 1000 nodes, 1996 edges; inner ball mean 21.1 max 140; register mean 3.1 max 6 (3 + pathwidth: mean 3.5 max 6, larger on 43.1%); proved optimal on 96.7%; largest lower bound 4
+US power grid: 4941 nodes, 6594 edges; inner ball mean 7.4 max 27; register mean 3.0 max 7 (3 + pathwidth: mean 3.5 max 7, larger on 49.9%); proved optimal on 98.8%; largest lower bound 7
+co-authorship: 1461 nodes, 2742 edges; inner ball mean 9.8 max 46; register mean 6.5 max 21 (3 + pathwidth: mean 6.8 max 21, larger on 25.3%); proved optimal on 95.6%; largest lower bound 20
+ten random graphs per family, p = 2: mean register and largest register, average (smallest to largest)
+    random 3-regular, 1000 nodes: mean 3.00 (3.00 to 3.00), largest 3.0 (3 to 3)
+    Barabasi-Albert, 300 nodes: mean 3.25 (3.16 to 3.44), largest 5.0 (5 to 5)
+    Barabasi-Albert, 1000 nodes: mean 3.14 (3.09 to 3.22), largest 5.4 (5 to 6)
+p = 3, 200 random edges per graph, greedy order: nodes within distance 2, and register
+    random 3-regular, 1000 nodes: within distance 2 mean 14.0 max 14; register mean 6.1 median 6 max 7; lower bound mean 2.1 median 2 max 3; more than 30 qubits on 0%, lower bound above 30 on 0%
+    Barabasi-Albert, 300 nodes: within distance 2 mean 79.6 max 206; register mean 19.0 median 17 max 52; lower bound mean 6.4 median 6 max 13; more than 30 qubits on 12%, lower bound above 30 on 0%
+    Barabasi-Albert, 1000 nodes: within distance 2 mean 141.1 max 618; register mean 32.2 median 32 max 134; lower bound mean 6.5 median 5 max 20; more than 30 qubits on 52%, lower bound above 30 on 0%
+    US power grid: within distance 2 mean 19.2 max 76; register mean 7.9 median 7 max 20; lower bound mean 3.1 median 3 max 7; more than 30 qubits on 0%, lower bound above 30 on 0%
+    co-authorship: within distance 2 mean 18.8 max 93; register mean 9.8 median 8 max 35; lower bound mean 6.4 median 5 max 20; more than 30 qubits on 2%, lower bound above 30 on 0%
 average clustering: random 3-regular, 1000 nodes 0.00, Barabasi-Albert, 300 nodes 0.05, Barabasi-Albert, 1000 nodes 0.02, US power grid 0.08, co-authorship 0.69
 co-authorship, angles of the 7-regular tree: [ 0.2982  0.5312 -0.5144 -0.2751]
-    budget 8: 623 edges too large (190 inside one clique of 20 nodes); median nodes truncated 5; certified error Markov: min 0.06, median 0.56, below 0.1 on 4.0%; drop: min 0.14, median 1.01
-    budget 12: 193 edges too large (190 inside one clique of 20 nodes); median nodes truncated 8; certified error Markov: min 0.92, median 2.71, below 0.1 on 0.0%; drop: min 1.24, median 4.05
+    budget 8: 557 edges too large (190 inside one clique of 20 nodes); median nodes truncated 4; certified error Markov: min 0.06, median 0.56, below 0.1 on 2.0%; drop: min 0.14, median 1.01
+    budget 12: 193 edges too large (190 inside one clique of 20 nodes); median nodes truncated 8; certified error Markov: min 0.82, median 2.71, below 0.1 on 0.0%; drop: min 1.10, median 4.05
     budget 16: 193 edges too large (190 inside one clique of 20 nodes); median nodes truncated 4; certified error Markov: min 0.51, median 1.36, below 0.1 on 0.0%; drop: min 0.69, median 2.03

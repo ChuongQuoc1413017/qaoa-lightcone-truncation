@@ -20,6 +20,11 @@ adversarial search at p = 4: 154544 evaluations, violations 0
 triangle: f = (3 - sqrt 5)/4: True   Markov value = 1/2: True
 4-cycle: f = (2 + sqrt 3)/4: True   drop value = (2 - sqrt 3)/4: True
 4-cycle, any g2: f = (1 - sin 2 g2)/2: True   drop value = (1 - sin g2)/2: True
+4-cycle, g1 = pi/2, b2 = pi/4: Markov value - f = sin(4 b1) sin(2 g2)/8: True
+    b1 = 0.3, g2 = 0.3: error/bound 0.7885, |cos 2b1 cos g2| = 0.7885
+    b1 = 0.1, g2 = 0.1: error/bound 0.9752, |cos 2b1 cos g2| = 0.9752
+    b1 = 0.01, g2 = 0.01: error/bound 0.9998, |cos 2b1 cos g2| = 0.9998
+reduction to Theorem 8: 2000 nodes, largest difference 3.3e-15
 triangle with 0 private neighbours: Markov error 0.3090, bound 0.3090
 triangle with 1 private neighbours: Markov error 0.2429, bound 0.2429
 triangle with 2 private neighbours: Markov error 0.1910, bound 0.1910

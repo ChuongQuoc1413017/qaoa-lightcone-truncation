@@ -5,6 +5,8 @@ Updated on Wednesday Dec 16, 2026 (revision): shell factor and last-mixer factor
 test, ranking test; no longer needs lightcone_tools.py
 Updated on Wednesday Dec 16, 2026 (second revision): check_attained, check_active, 4-cycle for any gamma_2, small angles by links
 
+Updated on Wednesday Dec 16, 2026 (third revision): check_small_sharp, check_reduction, 'deletion rule' instead of 'drop rule' in Figure 2
+
 Numerical and symbolic checks of the statements in the paper, with a plain NumPy state-vector simulator.
     check_shell       : Theorem 3 (early measurement) and Corollary 4 (classical shell), p = 1 .. 4
     check_split       : Theorem 6 (exact decomposition), p = 2, 3
@@ -16,6 +18,8 @@ Numerical and symbolic checks of the statements in the paper, with a plain NumPy
     check_small_angles: order of the actual errors for small angles
     check_ranking     : do the bounds order the nodes of an edge by risk?
     check_sharp       : Proposition 13 (both bounds are attained), exact arithmetic
+    check_small_sharp : Proposition 13 (iii), the Markov bound is sharp for small beta_1 and gamma_2
+    check_reduction   : the bounds of Theorems 14 and 15 reduce to Theorem 8 for nodes at distance p - 1
     check_attained    : private neighbours and extra trivial layers keep the bounds attained
     figure, schematic : Figures 2 and 1
 register sizes (Table 1) and tree scaling (Table 2): registers.py
@@ -431,6 +435,40 @@ def check_sharp():
     print('4-cycle, any g2: f = (1 - sin 2 g2)/2:', zero(exact(4, cycle, trig) - (1 - 2*x*y)/2), '  drop value = (1 - sin g2)/2:',
           zero(exact(4, cycle, trig, drop=(2,)) - (1 - y)/2))
 
+def check_small_sharp():
+    """4-cycle, g1 = pi/2, b2 = pi/4: Markov error = sin(4 b1) sin(2 g2)/8, exact; its ratio to the bound is |cos 2b1 cos g2|"""
+    import sympy as sp
+    b, g = sp.symbols('b g', real=True)
+    X, cycle = list(itertools.product([0, 1], repeat=4)), [(0, 1), (0, 2), (1, 3), (2, 3)]
+    values = []
+    for z in (0, 1):
+        psi = {x: sp.Integer(1) for x in X}
+        for k, (phase, c, s) in enumerate(((sp.I, sp.cos(b), sp.sin(b)), (sp.cos(g) + sp.I*sp.sin(g), 1/sp.sqrt(2), 1/sp.sqrt(2)))):
+            psi = {x: sp.expand(psi[x]*phase**sum(x[a] != x[d] for a, d in cycle)*((-1)**(x[2]*z) if k == 0 else 1)) for x in X}
+            for q in range(4):
+                psi = {x: sp.expand(c*psi[x] - sp.I*s*psi[x[:q] + (1 - x[q],) + x[q + 1:]]) for x in X}
+        values.append(sp.expand(sum(psi[x]*sp.conjugate(psi[x]) for x in X if x[0] != x[1])/16))
+    difference = (values[1] - values[0])/2 - sp.sin(4*b)*sp.sin(2*g)/8
+    print('4-cycle, g1 = pi/2, b2 = pi/4: Markov value - f = sin(4 b1) sin(2 g2)/8:', sp.simplify(sp.expand(difference.rewrite(sp.exp))) == 0)
+    for b1, g2 in ((0.3, 0.3), (0.1, 0.1), (0.01, 0.01)):
+        ga, be = np.array([np.pi/2, g2]), np.array([b1, np.pi/4])
+        error = abs(markov_value(4, cycle, (0, 1), ga, be, [2]) - value(4, cycle, (0, 1), ga, be))
+        print(f'    b1 = {b1}, g2 = {g2}: error/bound {error/node_bounds(4, cycle, (0, 1), ga, be, 2, mixer=True)[0]:.4f}, |cos 2b1 cos g2| = {abs(np.cos(2*b1)*np.cos(g2)):.4f}')
+
+def check_reduction(rng, cases=2000):
+    """nodes at distance p - 1 with unit weights: Theorem 14 gives Eq. (5), Theorem 15 with s = 1 gives Eq. (6)"""
+    worst = done = 0
+    while done < cases:
+        p = int(rng.integers(2, 5))
+        n, links, edge, g, b = random_case(rng, p, 8)
+        dist = distances(n, links, edge)
+        for w in (w for w in range(n) if dist[w] == p - 1):
+            J = np.ones(len(links))
+            a, c = node_bounds(n, links, edge, g, b, w)
+            worst = max(worst, abs(a - chain_bound(links, J, dist, g, b, w)), abs(c - drop_bound(links, J, dist, g, w, 1)))
+            done += 1
+    print(f'reduction to Theorem 8: {done} nodes, largest difference {worst:.1e}')
+
 def check_attained():
     """the examples of Proposition 13 with private neighbours added (Markov rule), and with layers of zero angles added"""
     t = (np.sqrt(5) - 1)/2
@@ -548,7 +586,7 @@ def figure():
         ratio = np.median(bnd/np.maximum(err, 1e-6)), np.median(old/np.maximum(err, 1e-6))
         print(f'    {rule}: {len(err)} cases, mean error {err.mean():.4f}, max {err.max():.4f}, mean bound {bnd.mean():.3f}, '
               f'median bound/error {ratio[0]:.1f} (without shell and mixer factors {ratio[1]:.1f}), largest error/bound {np.max(err/bnd):.2f}')
-        ax.loglog(np.maximum(err, 1e-5), bnd, mark, ms=4, alpha=0.6, color=color, label=f'{"Markov" if rule == "markov" else rule} rule')
+        ax.loglog(np.maximum(err, 1e-5), bnd, mark, ms=4, alpha=0.6, color=color, label=f'{"Markov" if rule == "markov" else "deletion"} rule')
     ax.plot([1e-5, 1.5], [1e-5, 1.5], 'k--', lw=1, label='bound = error')
     ax.set(xlabel='actual error', ylabel='bound (at most 1)', xlim=(1e-5, 1.5), ylim=(1e-4, 1.5))
     ax.legend(fontsize=8, loc='lower right')
@@ -610,6 +648,8 @@ if __name__ == '__main__':
     check_adversarial(rng)
     check_realistic()
     check_sharp()
+    check_small_sharp()
+    check_reduction(np.random.default_rng(8))
     check_attained()
     check_active(np.random.default_rng(7))
     check_small_angles(rng)

@@ -1,0 +1,7 @@
+late schedule: bounds correct against all orders on 8-node graphs; size found is the best one on 450 edges
+p = 3 schedule on a graph with 5 nodes, 3 qubits: average 0.3858 +- 0.0000, full circuit 0.3858
+p = 3 schedule on a graph with 9 nodes, 5 qubits: average 0.4036 +- 0.0021, full circuit 0.4083
+p = 3 schedule on a graph with 8 nodes, 3 qubits: average 0.2526 +- 0.0005, full circuit 0.2526
+p = 3 schedule on a graph with 8 nodes, 4 qubits: average 0.5295 +- 0.0027, full circuit 0.5336
+p = 3 schedule on a graph with 9 nodes, 7 qubits: average 0.5205 +- 0.0012, full circuit 0.5219
+p = 3 schedule on a graph with 9 nodes, 4 qubits: average 0.5161 +- 0.0000, full circuit 0.5161
