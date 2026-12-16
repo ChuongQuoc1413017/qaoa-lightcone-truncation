@@ -1,5 +1,5 @@
 name = "qaoa-lightcone"
-defaultTargets = ["QAOA", "QAOAMore", "QAOASharp"]
+defaultTargets = ["QAOA", "QAOAMore", "QAOASharp", "QAOACircuit"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,6 @@ name = "QAOAMore"
 
 [[lean_lib]]
 name = "QAOASharp"
+
+[[lean_lib]]
+name = "QAOACircuit"

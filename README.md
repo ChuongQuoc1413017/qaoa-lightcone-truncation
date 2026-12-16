@@ -31,8 +31,11 @@ The folder `lean/` contains formal proofs of all theorems, propositions and coro
 | `QAOA.lean` | Lemma 1, Lemma 9 (for diagonal unitaries), Theorems 3, 8, 14 and 15 |
 | `QAOAMore.lean` | Corollary 4, Proposition 5, Eq. (3), Theorem 6, Corollaries 10 to 12 |
 | `QAOASharp.lean` | Proposition 13 |
+| `QAOACircuit.lean` | Lemma 2, Lemma 7, the reduced circuit (Lemma 1, Theorem 3), and the random bits of the deletion rule |
+| `STATEMENTS.md` | which formal statement belongs to which statement and equation of the paper |
+| `axioms.txt` | expected output of the `#print axioms` commands |
 
-Not formalised: Lemma 9 for general unitaries, the remarks on unbiased sampling, and all numerical results. Checked with Lean 4.37.0 and Mathlib v4.37.0.
+Not formalised: Lemma 9 for general unitaries, the remarks on unbiased sampling, and all numerical results. Checked with Lean 4.37.0 and Mathlib v4.37.0 (commit `b19a33d`). The release `v1.0` belongs to the submitted version of the paper.
 
 With [elan](https://github.com/leanprover/elan) installed:
 ```bash
@@ -41,7 +44,7 @@ lake exe cache get Mathlib.Analysis.CStarAlgebra.Matrix Mathlib.Analysis.Special
 lake build
 ```
 The first command downloads Lean and the needed part of the prebuilt Mathlib, about 6.5 GB of disk space in total. (Without the two module names it downloads all of Mathlib, about 11.5 GB.) The build itself takes about a minute. `lake-manifest.json` fixes the exact versions of all dependencies.
-The commands at the end of each file print the axioms used by each theorem. They should be `propext`, `Classical.choice` and `Quot.sound` only.
+The commands at the end of each file print the axioms used by each theorem. They should be `propext`, `Classical.choice` and `Quot.sound` only, as in `axioms.txt`. Lean checks the proofs, not that the formal statements say the same as the paper; use `STATEMENTS.md` to compare them.
 
 ## Citation
 Please cite the paper (reference to be added).

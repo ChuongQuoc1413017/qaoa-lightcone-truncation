@@ -17,6 +17,11 @@ adversarial search at p = 4: 154544 evaluations, violations 0
 3-regular tree, p = 3: f = 0.7924 at angles [ 0.4219  0.7984  0.937  -0.609  -0.4596 -0.2357]
     one node at distance 1: Markov error 0.0499, Markov bound 0.696, deletion bound after layer 1: 1.383, after layer 2: 0.452
     one node at distance 2: Markov error 0.0069, Markov bound 0.115, deletion bound after layer 1: 0.389, after layer 2: 0.000
+    worked example, node at distance 1:
+        S_1 = 0.938  S_2 = 0.795   C_1 = 0.346  C_2 = 0.607   kappa_2 = 1.000  kappa_3 = 0.806
+        zeta_1 = 0.500  zeta_2 = 0.403   omega_1 = 0.500  omega_2 = 0.320   tau_1 = 0.651  tau_2 = 1.000
+        before mixer 1: 0.500  before later mixers: ['0.196']
+        actual change: measurement before mixer 1 0.0422, then before mixer 2 0.0077
 triangle: f = (3 - sqrt 5)/4: True   Markov value = 1/2: True
 4-cycle: f = (2 + sqrt 3)/4: True   drop value = (2 - sqrt 3)/4: True
 4-cycle, any g2: f = (1 - sin 2 g2)/2: True   drop value = (1 - sin g2)/2: True

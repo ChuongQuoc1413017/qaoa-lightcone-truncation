@@ -7,6 +7,8 @@ Updated on Wednesday Dec 16, 2026 (second revision): check_attained, check_activ
 
 Updated on Wednesday Dec 16, 2026 (third revision): check_small_sharp, check_reduction, 'deletion rule' instead of 'drop rule' in Figure 2
 
+Updated on Wednesday Dec 16, 2026 (fourth revision): check_realistic prints the worked example of Section 7
+
 Numerical and symbolic checks of the statements in the paper, with a plain NumPy state-vector simulator.
     check_shell       : Theorem 3 (early measurement) and Corollary 4 (classical shell), p = 1 .. 4
     check_split       : Theorem 6 (exact decomposition), p = 2, 3
@@ -22,7 +24,7 @@ Numerical and symbolic checks of the statements in the paper, with a plain NumPy
     check_reduction   : the bounds of Theorems 14 and 15 reduce to Theorem 8 for nodes at distance p - 1
     check_attained    : private neighbours and extra trivial layers keep the bounds attained
     figure, schematic : Figures 2 and 1
-register sizes (Table 1) and tree scaling (Table 2): registers.py
+register sizes (Tables 2 and 3) and tree scaling (Table 4): registers.py
 run with: python verify_theorems.py   (about 15 minutes); needs NumPy, SciPy, SymPy, networkx, Matplotlib
 """
 import itertools, os
@@ -238,8 +240,9 @@ def active_weights(links, J, dist, p, w, k):
     other = lambda l: l[0] if l[1] == w else l[1]
     return [x for l, x in zip(links, J) if w in l and (dist[w] <= p - k or dist[other(l)] <= p - k)]
 
-def chain_bound(links, J, dist, g, b, w, change=None):
-    """bound of Theorem 14 for one node (full Markov rule); change = name of a deliberate error (mutation test)"""
+def chain_bound(links, J, dist, g, b, w, change=None, show=False):
+    """bound of Theorem 14 for one node (full Markov rule); change = name of a deliberate error (mutation test);
+    show: print all constants"""
     p, m = len(g), len(g) - dist[w]
     to = lambda x: abs(x - np.pi*np.round(x/np.pi))
     S, C = [0] + [abs(np.sin(2*x)) for x in b], [0] + [abs(np.cos(2*x)) for x in b]
@@ -256,6 +259,13 @@ def chain_bound(links, J, dist, g, b, w, change=None):
     for k in range(2, m + 1):
         tau[k] = min(1, C[k - 1]*tau[k - 1] + (0 if change == 'no kappa in tau' else kappa[k]))
     later = sum(S[k - 1]*tau[k - 1]*omega[k] for k in range(2, m + 1))
+    if show:
+        row = lambda name, x, ks: '  '.join(f'{name}_{k} = {x[k]:.3f}' for k in ks)
+        layers = range(1, m + 1)
+        print('       ', row('S', S, layers), ' ', row('C', C, layers), ' ', row('kappa', kappa, range(2, m + 2)))
+        print('       ', row('zeta', zeta, layers), ' ', row('omega', omega, layers), ' ', row('tau', tau, layers))
+        print('        before mixer 1:', f'{min(0.5, omega[2] + S[1]*tau[1]*zeta[1]):.3f}',
+              ' before later mixers:', [f'{S[k - 1]*tau[k - 1]*omega[k]:.3f}' for k in range(2, m + 1)])
     return min(0.5, omega[2] + S[1]*tau[1]*zeta[1]) + {'no sum': 0, 'half sum': 0.5}.get(change, 1)*later
 
 def drop_bound(links, J, dist, g, w, s):
@@ -363,7 +373,7 @@ def check_realistic():
     paths = np.array(list(itertools.product([0, 1], repeat=2*p + 1)))
     ket, final, bra = paths[:, :p], paths[:, p], paths[:, :p:-1]
     def tree(theta, r=None):
-        """f_uv; r = 1 or 2: one node at distance r follows the Markov rule"""
+        """f_uv; r = 1 or 2: one node at distance r follows the Markov rule; r = 0: only the first measurement for r = 1"""
         g, b = theta[:p], theta[p:]
         W, phase = np.full(len(paths), 0.5, complex), 0
         for k in range(p):
@@ -377,8 +387,8 @@ def check_realistic():
         m2 = E @ (W*m3**2)
         m1 = E @ (W*m2**2)
         first = m1
-        if r == 1:
-            first = E @ (chain(2)*m2**2)
+        if r in (0, 1):
+            first = E @ (chain(r + 1)*m2**2)
         if r == 2:
             first = E @ (W*m2*(E @ (chain(1)*m3**2)))
         return float(np.real((W*first*m1) @ (E*(final[:, None] != final[None, :])) @ (W*m1**2)))
@@ -399,6 +409,10 @@ def check_realistic():
         print(f'    one node at distance {r}: Markov error {abs(tree(res.x, r) + res.fun):.4f}, Markov bound '
               f'{chain_bound(links, J, dist, g, b, w):.3f}, deletion bound after layer 1: {drop_bound(links, J, dist, g, w, 1):.3f}, '
               f'after layer 2: {drop_bound(links, J, dist, g, w, 2):.3f}')
+    print('    worked example, node at distance 1:')
+    chain_bound(links, J, dist, g, b, 2, show=True)
+    print(f'        actual change: measurement before mixer 1 {abs(tree(res.x, 0) + res.fun):.4f}, '
+          f'then before mixer 2 {abs(tree(res.x, 1) - tree(res.x, 0)):.4f}')
 
 def check_sharp():
     """amplitudes as polynomials in exact cosines and sines"""
