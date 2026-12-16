@@ -1,0 +1,15 @@
+Regular trees, p = 2, all 2(D - 1) neighbours truncated
+    D =    3: f = 0.7559  Markov error 0.1082, bound without shell factor 1.01, with it 0.512, with last mixer 0.283;  drop error 0.0143, bound 1.74, with last mixer 0.96
+    D =   10: f = 0.6317  Markov error 0.0455, bound without shell factor 2.19, with it 0.599, with last mixer 0.311;  drop error 0.0113, bound 3.90, with last mixer 2.02
+    D =   30: f = 0.5749  Markov error 0.0251, bound without shell factor 3.97, with it 0.624, with last mixer 0.321;  drop error 0.0087, bound 7.11, with last mixer 3.66
+    D =  100: f = 0.5408  Markov error 0.0135, bound without shell factor 7.36, with it 0.632, with last mixer 0.324;  drop error 0.0052, bound 13.21, with last mixer 6.78
+    D = 1000: f = 0.5129  Markov error 0.0043, bound without shell factor 23.40, with it 0.635, with last mixer 0.326;  drop error 0.0017, bound 42.06, with last mixer 21.56
+random 3-regular, 1000 nodes: 1000 nodes, 1500 edges; inner ball mean 6.0 max 6; register mean 3.0 max 4; proved optimal on 100.0%; largest lower bound 4
+Barabasi-Albert, 300 nodes: 300 nodes, 596 edges; inner ball mean 16.1 max 67; register mean 3.7 max 5; proved optimal on 97.8%; largest lower bound 5
+Barabasi-Albert, 1000 nodes: 1000 nodes, 1996 edges; inner ball mean 21.1 max 140; register mean 3.5 max 6; proved optimal on 98.9%; largest lower bound 5
+US power grid: 4941 nodes, 6594 edges; inner ball mean 7.4 max 27; register mean 3.5 max 7; proved optimal on 100.0%; largest lower bound 7
+co-authorship: 1461 nodes, 2742 edges; inner ball mean 9.8 max 46; register mean 6.8 max 21; proved optimal on 99.9%; largest lower bound 21
+co-authorship, angles of the 7-regular tree: [ 0.2982  0.5312 -0.5144 -0.2751]
+    budget 8: 623 edges too large; median nodes truncated 5; certified error Markov: min 0.06, median 0.56, below 0.1 on 4.0%; drop: min 0.14, median 1.01
+    budget 12: 193 edges too large; median nodes truncated 8; certified error Markov: min 0.92, median 2.71, below 0.1 on 0.0%; drop: min 1.24, median 4.05
+    budget 16: 193 edges too large; median nodes truncated 4; certified error Markov: min 0.51, median 1.36, below 0.1 on 0.0%; drop: min 0.69, median 2.03

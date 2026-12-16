@@ -1,0 +1,31 @@
+shell + early measurement: 150 cases, p = 1..4, largest difference 3.3e-16
+exact decomposition: 150 cases, p = 2, 3, largest difference 7.2e-16
+Theorem 8: 10000 cases (by p: {2: 5260, 3: 3487, 4: 1253}; 7659 with private shell neighbours), violations 0; with Corollary 11: violations 0
+    p = 2: largest error/bound (not capped)  Markov 0.973   drop 0.873
+    p = 3: largest error/bound (not capped)  Markov 0.625   drop 0.440
+    p = 4: largest error/bound (not capped)  Markov 0.328   drop 0.246
+general bounds: 6000 cases (all distances, half of them weighted), violations 0
+    p = 2: largest error/bound (not capped)  Markov 0.969   drop 0.998
+    p = 3: largest error/bound (not capped)  Markov 0.652   drop 0.772
+    p = 4: largest error/bound (not capped)  Markov 0.737   drop 0.652
+adversarial search at p = 3: 116363 evaluations, violations 0
+    largest error/bound (not capped): Markov at distance 1: 1.000, Markov at distance 2: 1.000, deletion at distance 1: 1.000, deletion at distance 2: 0.968
+    violations of altered Markov bounds: no sum: 457, half sum: 0, no S omega in zeta: 0, no kappa in tau: 0
+adversarial search at p = 4: 154544 evaluations, violations 0
+    largest error/bound (not capped): Markov at distance 1: 0.997, Markov at distance 2: 0.987, deletion at distance 1: 1.000, deletion at distance 2: 0.965
+    violations of altered Markov bounds: no sum: 2133, half sum: 0, no S omega in zeta: 0, no kappa in tau: 49
+3-regular tree, p = 3: f = 0.7924 at angles [ 0.4219  0.7984  0.937  -0.609  -0.4596 -0.2357]
+    one node at distance 1: Markov error 0.0499, Markov bound 0.696, deletion bound after layer 1: 1.383, after layer 2: 0.452
+    one node at distance 2: Markov error 0.0069, Markov bound 0.115, deletion bound after layer 1: 0.389, after layer 2: 0.000
+triangle: f = (3 - sqrt 5)/4: True   Markov value = 1/2: True
+4-cycle: f = (2 + sqrt 3)/4: True   drop value = (2 - sqrt 3)/4: True
+small angles, number of cases by (p, rule, order of the error): {(2, 'Markov', 4): 13, (2, 'Markov', 6): 47, (2, 'drop', 4): 60, (3, 'Markov', 4): 3, (3, 'Markov', 5): 1, (3, 'Markov', 6): 56, (3, 'drop', 4): 60}
+ranking of node pairs of the same edge by the bound (20 graphs with 11 nodes):
+    Markov, degree only   : correct order 67.4% of 3785 pairs with different bounds; 834 pairs tied
+    Markov, Theorem 8     : correct order 68.9% of 3863 pairs with different bounds; 756 pairs tied
+    Markov, Corollary 11  : correct order 69.0% of 3863 pairs with different bounds; 756 pairs tied
+    drop, Theorem 8       : correct order 97.8% of 1410 pairs with different bounds; 3209 pairs tied
+    drop, Corollary 11    : correct order 97.8% of 1410 pairs with different bounds; 3209 pairs tied
+figure: all 45 edges of the two graphs
+    markov: 266 cases, mean error 0.0237, max 0.1343, mean bound 0.187, median bound/error 10.7 (without shell and mixer factors 18.8), largest error/bound 0.50
+    drop: 266 cases, mean error 0.0243, max 0.2326, mean bound 0.471, median bound/error 25.5 (without shell and mixer factors 39.9), largest error/bound 0.27
