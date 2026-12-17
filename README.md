@@ -1,6 +1,6 @@
 # Early measurement and truncation of QAOA light cones
 
-Code and formal proofs for the paper *Early measurement and truncation of QAOA light cones: exact rules and worst-case error bounds* by Quoc Chuong Nguyen (Duy Tan University).
+Code and formal proofs for the paper *Early measurement and truncation of QAOA light cones: exact rules and worst-case error bounds* by Quoc Chuong Nguyen (Duy Tan University), [arXiv:2612.26572](https://arxiv.org/abs/2612.26572).
 
 The paper asks which nodes of a Max-Cut QAOA light cone can be replaced by classical bits without error, and proves worst-case bounds for the error when this is done too early. All theorems, propositions and corollaries are verified in Lean 4. The Python scripts test the stated results on sampled instances and produce the numbers, tables and figures. Numerical tests do not replace the proofs, and they cannot confirm every constant in Theorem 14.
 
@@ -47,7 +47,18 @@ The first command downloads Lean and the needed part of the prebuilt Mathlib, ab
 The commands at the end of each file print the axioms used by each theorem. They should be `propext`, `Classical.choice` and `Quot.sound` only, as in `axioms.txt`. Lean checks the proofs, not that the formal statements say the same as the paper; use `STATEMENTS.md` to compare them.
 
 ## Citation
-Please cite the paper (reference to be added).
+Please cite the paper, [arXiv:2612.26572](https://arxiv.org/abs/2612.26572):
+```bibtex
+@misc{nguyen2026early,
+  title         = {Early measurement and truncation of {QAOA} light cones: exact rules and worst-case error bounds},
+  author        = {Nguyen, Quoc Chuong},
+  year          = {2026},
+  eprint        = {2612.26572},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.26572}
+}
+```
 
 ## AI disclosure
 See the Acknowledgements of the paper.
